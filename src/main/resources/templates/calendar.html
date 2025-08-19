@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>日历应用</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .gradient-bg {
+            background: linear-gradient(135deg, #fed7aa 0%, #fbbf24 100%);
+        }
+        .gradient-header {
+            background: linear-gradient(90deg, #fb923c 0%, #ef4444 100%);
+        }
+        .gradient-footer {
+            background: linear-gradient(90deg, #fb923c 0%, #ef4444 100%);
+        }
+    </style>
+</head>
+<body class="gradient-bg min-h-screen p-3">
+    <div class="max-w-sm mx-auto bg-white rounded-2xl shadow-xl overflow-hidden">
+        <!-- 头部日期 -->
+        <div class="gradient-header text-white p-4 text-center relative">
+            <div class="text-xs opacity-90 mb-1" th:text="${calendarData.formattedDate}"></div>
+            <div class="text-4xl font-bold mb-1" th:text="${calendarData.dayNumber}"></div>
+            <div class="text-base" th:text="${calendarData.dayOfWeek}"></div>
+            <div class="text-xs mt-1 opacity-90">
+                农历：<span th:text="${calendarData.lunarInfo.year}"></span><span th:text="${calendarData.lunarInfo.month}"></span><span th:text="${calendarData.lunarInfo.day}"></span>
+            </div>
+            
+            <!-- 装饰性元素 -->
+            <div class="absolute top-3 right-3 w-6 h-6 bg-white bg-opacity-20 rounded-full"></div>
+            <div class="absolute bottom-3 left-3 w-4 h-4 bg-white bg-opacity-15 rounded-full"></div>
+        </div>
+        
+        <!-- 运势信息 -->
+        <div class="p-4 bg-gradient-to-b from-orange-50 to-white">
+            <div class="space-y-2 text-xs">
+                <div class="flex items-start space-x-2">
+                    <span class="text-orange-500 font-medium text-xs">彭祖百忌：</span>
+                    <span class="text-gray-700 flex-1 text-xs leading-relaxed" th:text="${calendarData.fortuneInfo.overall}"></span>
+                </div>
+                
+                <div class="flex items-start space-x-2">
+                    <span class="text-orange-500 font-medium text-xs">冲煞：</span>
+                    <span class="text-gray-700 text-xs" th:text="${calendarData.fortuneInfo.health}"></span>
+                </div>
+                
+                <div class="flex items-start space-x-2">
+                    <span class="text-green-600 font-medium text-xs">吉神：</span>
+                    <span class="text-gray-700 text-xs" th:text="${calendarData.fortuneInfo.lucky}"></span>
+                </div>
+                
+                <div class="flex items-start space-x-2">
+                    <span class="text-red-500 font-medium text-xs">凶神：</span>
+                    <span class="text-gray-700 text-xs" th:text="${calendarData.fortuneInfo.unlucky}"></span>
+                </div>
+                
+                <div class="flex items-start space-x-2">
+                    <span class="text-blue-600 font-medium text-xs">宜：</span>
+                    <span class="text-gray-700 text-xs" th:text="${calendarData.fortuneInfo.suitable}"></span>
+                </div>
+                
+                <div class="flex items-start space-x-2">
+                    <span class="text-red-500 font-medium text-xs">忌：</span>
+                    <span class="text-gray-700 text-xs" th:text="${calendarData.fortuneInfo.avoid}"></span>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 历史上的这一天 -->
+        <div class="p-4 pt-0">
+            <h3 class="text-base font-semibold text-gray-800 mb-3 flex items-center">
+                <span class="w-1.5 h-1.5 bg-orange-400 rounded-full mr-2"></span>
+                历史上的这一天
+            </h3>
+            
+            <div class="space-y-3">
+                <div th:each="event, iterStat : ${calendarData.historyEvents}" class="flex items-start space-x-2 group">
+                    <div class="flex flex-col items-center">
+                        <div class="w-2 h-2 bg-orange-400 rounded-full group-hover:bg-orange-500 transition-colors"></div>
+                        <div th:if="${!iterStat.last}" class="w-0.5 h-8 bg-orange-200 mt-1"></div>
+                    </div>
+                    
+                    <div class="flex-1 pb-2">
+                        <div class="text-xs text-orange-600 font-medium mb-1">
+                            <span th:text="${event.year}"></span>年<span th:text="${event.date}"></span>
+                        </div>
+                        <div class="bg-gray-50 rounded-lg p-2 group-hover:bg-gray-100 transition-colors">
+                            <div class="font-medium text-gray-800 text-xs mb-1" th:text="${event.title}"></div>
+                            <div class="text-xs text-gray-600 leading-relaxed" th:text="${event.description}"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 底部装饰 -->
+        <div class="h-1 gradient-footer"></div>
+    </div>
+</body>
+</html>
